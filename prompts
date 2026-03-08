@@ -1,0 +1,11 @@
+#####
+rebase the sidebar to use the blocks from shadcn. You will need to customize it since those blocks are not enough to achieve what I want.
+it needs to have 2 layers. not just 1. the inner "collapsed" layer is just the 4 navigations (home, transactions, reports, budgets). then a 2nd layer / column for the accounts (all,assets,debts), add account, account category (cash, investment, property, vehicle, crypto, other assets, credit card, loans, other liability); each one should have a "add new" for that category. 2nd column should always be visible and have a faint different tint to the 1st nav column to make the UI nicer to quickly see.
+Rely on shadcn components wherever possible.
+add data for each category to make sure it all works.
+generate all this fake data into a json file that you import into the components and display. all the generated data should be in a single file.
+you can use the import jsonFile with {type: "json"} now
+
+#####
+Accordion, Alert, Alert Dialog, Aspect Ratio, Avatar, Badge, Breadcrumb, Button, Button Group, Calendar, Card, Carousel, Chart, Checkbox, Collapsible, Combobox, Command, Context Menu, Data Table, Date Picker, Dialog, Direction, Drawer, Dropdown Menu, Empty, Field, Hover Card, Input, Input Group, Input OTP, Item, Kbd, Label, Menubar, Native Select, Navigation Menu, Pagination, Popover, Progress, Radio Group, Resizable, Scroll Area, Select, Separator, Sheet, Sidebar, Skeleton, Slider, Sonner, Spinner, Switch, Table, Tabs, Textarea, Toast, Toggle, Toggle Group, Tooltip, Typography
+add with `bunx --bun shadcn@latest add dropdown-menu`

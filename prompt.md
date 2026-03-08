@@ -16,12 +16,9 @@ Filter transactions by date, account, category, merchant and more to get precise
 Automate your transactions, your way
 Create rules to categorize transactions—saving time and organizing finances.
 
-
 Budgeting,
 made simple
 Customize category budgets, set smart allocations stock logos and stay on top of category
-
-
 
 Setup and customize your budget
 Monitor category balances so you always know how much is left to spend.
@@ -31,7 +28,6 @@ See where your money goes — monitor overages, compare spending trends, and adj
 
 Optimize your budget
 Setup smart allocations and make smarter financial decisions.
-
 
 Uncompromising Security
 Radical Transparency
@@ -45,8 +41,7 @@ We believe financial tools should be transparent. Sure is open-source - you can 
 Built in public
 No hidden agendas, no gatekeeping-just a transparent, community-driven approach to creating the best financial tool possible.
 
-
-Features  Tracking
+Features Tracking
 
 All your accounts, in one place
 Track and keep all your accounts in one place and get a clear view of your finances.
@@ -65,12 +60,10 @@ Track changes over time and compare against different periods.
 Actionable insight
 Monitor and track trends over time to make informed financial choices.
 
-
-eatures  Transactions
+eatures Transactions
 
 Take control of your transactions
 Easily organize your spending, link transactions, set rules, and keep everything in sync.
-
 
 Stay on top of
 every transaction
@@ -102,7 +95,7 @@ Ensure consistency by applying rules retroactively and moving forward.
 Automated organization
 Let automation handle transactions sorting, so you stay focused on insights.
 
-Features  Budgeting
+Features Budgeting
 
 Stay on track with simple budgeting
 Manage your money effortlessly with smart budgets and simple tracking.
@@ -125,7 +118,6 @@ Identify any overages and make adjustments to stay on track with your spending g
 
 Future planning
 Plan ahead with insights into upcoming expenses and cash flow.
-
 
 Stay in control
 of your cashflow
