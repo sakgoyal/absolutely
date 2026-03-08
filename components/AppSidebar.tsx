@@ -1,164 +1,152 @@
 'use client';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import * as React from 'react';
-import { Home, CreditCard, ChartBar, Map, ChevronRight } from 'lucide-react';
-import { NavLink } from 'react-router-dom';
+import { ChevronRight, Plus } from 'lucide-react';
+import { NavLink, useLocation } from 'react-router-dom';
 import { NavUser } from '@/components/NavUser';
-import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem, useSidebar } from '@/components/ui/sidebar';
+import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 
 import Data from '@/src/data';
-// This is sample data
-const data = {
-	user: {
-		name: 'shadcn',
-		email: 'm@example.com',
-		avatar: '/avatars/shadcn.jpg',
-	},
-	navMain: [
-		{
-			title: 'Home',
-			path: '/dashboard',
-			icon: Home,
-			isActive: true,
-		},
-		{
-			title: 'Transactions',
-			path: '/transactions',
-			icon: CreditCard,
-			isActive: false,
-		},
-		{
-			title: 'Reports',
-			path: '/reports',
-			icon: ChartBar,
-			isActive: false,
-		},
-		{
-			title: 'Budgets',
-			path: '/budgets',
-			icon: Map,
-			isActive: false,
-		},
-	],
-	accounts: Data.accounts,
-};
+import { cn } from '@/lib/utils';
+import { Button } from './ui/button';
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
-	// Note: I'm using state to show active item.
-	// IRL you should use the url/router.
-	const [activeItem, setActiveItem] = React.useState(data.navMain[0]);
-	const { setOpen } = useSidebar();
+	let location = useLocation();
+	console.log(location.pathname);
 	return (
 		<Sidebar collapsible="icon" className="overflow-hidden *:data-[sidebar=sidebar]:flex-row" {...props}>
-			{/* This is the first sidebar */}
-			{/* We disable collapsible and adjust width to icon. */}
-			{/* This will make the sidebar appear as icons. */}
-			<Sidebar
-				collapsible="none"
-				className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r"
-				// className="w-fit border-r"
-			>
-				{/* <SidebarHeader>
-          <SidebarMenu>
-            <SidebarMenuItem>
-              <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
-                <a href="#">
-                  <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                    Ably // Product Title Here
-                  </div>
-                </a>
-              </SidebarMenuButton>
-            </SidebarMenuItem>
-          </SidebarMenu>
-        </SidebarHeader> */}
-				<SidebarContent>
-					<SidebarGroup>
-						<SidebarGroupContent className="px-1.5 md:px-0">
-							{data.navMain.map((item) => (
-								<SidebarMenuItem key={item.title}>
-									<SidebarMenuButton
-										tooltip={{
-											children: item.title,
-											hidden: false,
-										}}
-										onClick={() => {
-											setActiveItem(item);
-											setOpen(true);
-										}}
-										isActive={activeItem?.title === item.title}
-										className="px-2.5 md:px-2"
-									>
-										<item.icon />
-										<span>{item.title}</span>
-									</SidebarMenuButton>
-								</SidebarMenuItem>
-							))}
-						</SidebarGroupContent>
-					</SidebarGroup>
-				</SidebarContent>
-				<SidebarFooter>
-					<NavUser user={data.user} />
-				</SidebarFooter>
-			</Sidebar>
-
-			{/* This is the second sidebar */}
-			{/* We disable collapsible and let it fill remaining space */}
-			<Sidebar collapsible="none" className="hidden flex-1 md:flex">
-				<SidebarHeader className="gap-3.5 border-b p-4 w-full">
-					<TopTabs />
-				</SidebarHeader>
-				<SidebarContent>
-					<SidebarGroup>
-						<SidebarMenu>
-							{Object.entries(data.accounts).map(([category, accounts]) => (
-								<Collapsible key={category} asChild defaultOpen={false} className="group/collapsible">
-									<SidebarMenuItem>
-										<CollapsibleTrigger asChild>
-											<SidebarMenuButton tooltip={category}>
-												<ChevronRight className="transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
-												<span className="mr-auto">{category}</span>
-												<span>${accounts.reduce((acc, account) => acc + account.balance, 0).toFixed(2)}</span>
-											</SidebarMenuButton>
-										</CollapsibleTrigger>
-										<CollapsibleContent>
-											<SidebarMenuSub>
-												{accounts.map((account) => (
-													<SidebarMenuSubItem key={account.id}>
-														<SidebarMenuSubButton asChild>
-															<a href="#">
-																<span>{account.name}</span>
-															</a>
-														</SidebarMenuSubButton>
-													</SidebarMenuSubItem>
-												))}
-											</SidebarMenuSub>
-										</CollapsibleContent>
-									</SidebarMenuItem>
-								</Collapsible>
-							))}
-						</SidebarMenu>
-					</SidebarGroup>
-				</SidebarContent>
-			</Sidebar>
+			<FirstSidebar />
+			<SecondSidebar />
 		</Sidebar>
 	);
 }
 
 export function TopTabs() {
+	// TODO: Filter accounts shown based on these tabs
 	return (
 		<Tabs defaultValue="all" className="w-full">
-			<TabsList className="h-8 w-full grid grid-cols-3 p-0.5 bg-zinc-200/50">
-				<TabsTrigger value="all" className="text-[10px] px-1 py-1 data-[state=active]:bg-white data-[state=active]:shadow-sm">
+			<TabsList className="w-full p-0.5 bg-zinc-300/50">
+				<TabsTrigger value="all" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
 					All
 				</TabsTrigger>
-				<TabsTrigger value="assets" className="text-[10px] px-1 py-1 data-[state=active]:bg-white data-[state=active]:shadow-sm">
+				<TabsTrigger value="assets" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
 					Assets
 				</TabsTrigger>
-				<TabsTrigger value="debts" className="text-[10px] px-1 py-1 data-[state=active]:bg-white data-[state=active]:shadow-sm">
+				<TabsTrigger value="debts" className="data-[state=active]:bg-white data-[state=active]:shadow-sm">
 					Debts
 				</TabsTrigger>
 			</TabsList>
 		</Tabs>
+	);
+}
+function FirstSidebar() {
+	return (
+		<Sidebar
+			collapsible="none"
+			// className="w-fit border-r"
+			className="w-[calc(var(--sidebar-width-icon)+1px)]! border-r"
+		>
+			{/* <SidebarHeader>
+        				<SidebarMenu>
+        				  <SidebarMenuItem>
+        				    <SidebarMenuButton size="lg" asChild className="md:h-8 md:p-0">
+        				      <a href="#">
+        				        <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
+        				          Ably // Product Title Here
+        				        </div>
+        				      </a>
+        				    </SidebarMenuButton>
+        				  </SidebarMenuItem>
+        				</SidebarMenu>
+        				</SidebarHeader>
+				*/}
+			<SidebarContent>
+				<SidebarGroup>
+					<SidebarGroupContent>
+						{Data.nav.map((item) => (
+							<SidebarMenuItem key={item.title}>
+								<SidebarMenuButton tooltip={{ children: item.title, hidden: false }}>
+									<NavLink key={item.path} to={item.path} className={({ isActive }) => cn(isActive ? 'bg-zinc-300/60 text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900')}>
+										<item.icon className="w-4 h-4" />
+									</NavLink>
+								</SidebarMenuButton>
+							</SidebarMenuItem>
+						))}
+					</SidebarGroupContent>
+				</SidebarGroup>
+			</SidebarContent>
+			<SidebarFooter>
+				<NavUser user={Data.user} />
+			</SidebarFooter>
+		</Sidebar>
+	);
+}
+
+function SecondSidebar() {
+	return (
+		<Sidebar collapsible="none" className="hidden flex-1 md:flex">
+			<SidebarHeader className="gap-3.5 border-b p-4 w-full">
+				<TopTabs />
+			</SidebarHeader>
+			<SidebarContent>
+				<SidebarGroup>
+					<SidebarMenu>
+						<Button variant="outline" size="lg">
+							<Plus className="w-4 h-4" />
+							New account
+						</Button>
+						<AccountList />
+					</SidebarMenu>
+				</SidebarGroup>
+			</SidebarContent>
+		</Sidebar>
+	);
+}
+
+function AccountList() {
+	return (
+		<>
+			{Object.entries(Data.accounts).map(([category, accounts]) => (
+				<Collapsible key={category} asChild defaultOpen={false} className="group/collapsible">
+					<SidebarMenuItem>
+						<CategoryHeader category={category} accounts={accounts} />
+
+						<CollapsibleContent>
+							<SidebarMenuSub>
+								{accounts.map((account) => (
+									<SidebarMenuSubItem key={account.id}>
+										<SidebarMenuSubButton asChild>
+											<a href="#">
+												<span>{account.name}</span>
+											</a>
+										</SidebarMenuSubButton>
+									</SidebarMenuSubItem>
+								))}
+							</SidebarMenuSub>
+						</CollapsibleContent>
+					</SidebarMenuItem>
+				</Collapsible>
+			))}
+		</>
+	);
+}
+
+function CategoryHeader({ category, accounts }: { category: string; accounts: (typeof Data.accounts)[keyof typeof Data.accounts] }) {
+	return (
+		<>
+			<CollapsibleTrigger asChild>
+				<div key={category} className="flex items-center justify-between px-2 py-1.5 hover:bg-zinc-100 rounded-md cursor-pointer group">
+					<div className="flex items-center gap-2 text-sm text-zinc-700 font-medium">
+						<ChevronRight className="transition-transform duration-0 group-data-[state=open]/collapsible:rotate-90" />
+						{category}
+					</div>
+					<div className="text-right">
+						<div className="text-sm font-medium text-zinc-900">${accounts.reduce((acc, account) => acc + account.balance, 0).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+						<div className={'text-[0.7em] text-emerald-600'}>{`+5%`}</div>
+					</div>
+				</div>
+			</CollapsibleTrigger>
+		</>
 	);
 }

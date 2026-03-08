@@ -1,4 +1,37 @@
+import { Home, CreditCard, ChartBar, Map } from 'lucide-react';
+
 export default {
+	nav: [
+		{
+			title: 'Home',
+			path: '/dashboard',
+			icon: Home,
+			isActive: true,
+		},
+		{
+			title: 'Transactions',
+			path: '/transactions',
+			icon: CreditCard,
+			isActive: false,
+		},
+		{
+			title: 'Reports',
+			path: '/reports',
+			icon: ChartBar,
+			isActive: false,
+		},
+		{
+			title: 'Budgets',
+			path: '/budgets',
+			icon: Map,
+			isActive: false,
+		},
+	],
+	user: {
+		name: 'shadcn',
+		email: 'm@example.com',
+		avatar: '/avatars/shadcn.jpg',
+	},
 	accounts: {
 		Cash: [
 			{
