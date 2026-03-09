@@ -28,7 +28,7 @@ export default {
 		},
 	],
 	user: {
-		name: 'shadcn',
+		name: 'Saksham',
 		email: 'm@example.com',
 		avatar: '/avatars/shadcn.jpg',
 	},
@@ -174,7 +174,7 @@ export default {
 		netWorthData: [
 			{
 				date: 'Mar 01, 2026',
-				value: 1692369.5,
+				value: 1092369.5,
 			},
 			{
 				date: 'Mar 02, 2026',
@@ -190,7 +190,7 @@ export default {
 			},
 			{
 				date: 'Mar 05, 2026',
-				value: 1800000.0,
+				value: 1300000.0,
 			},
 			{
 				date: 'Mar 06, 2026',
@@ -415,6 +415,7 @@ export default {
 				percent: 41.9,
 				color: '#ef4444',
 				isParent: true,
+				isChild: false,
 			},
 			{
 				category: 'Rent/Mortgage',
@@ -438,6 +439,7 @@ export default {
 				amount: 3326.0,
 				percent: 26.6,
 				color: '#9ca3af',
+				isChild: false,
 			},
 			{
 				category: 'Food & Dining',
@@ -446,6 +448,7 @@ export default {
 				percent: 20.4,
 				color: '#f97316',
 				isParent: true,
+				isChild: false,
 			},
 			{
 				category: 'Groceries',
@@ -494,30 +497,25 @@ export default {
 				id: 2,
 				name: 'Food & Dining',
 				icon: '🍔',
-				spent: 1737.37,
-				budgeted: 0.0,
-				status: 'over_budget',
-				overBy: 1737.37,
+				spent: 258,
+				budgeted: 300,
 				color: '#ef4444',
+				subtext: '$1.75 suggested per day for 24 remaining days',
 				subcategories: [
 					{
 						id: 21,
 						name: 'Coffee & Takeout',
 						icon: '☕',
-						spent: 0.0,
-						budgeted: 0.0,
-						status: 'over_budget',
-						overBy: 1737.37,
+						spent: 20.0,
+						budgeted: 20.0,
 						shared: true,
 					},
 					{
 						id: 22,
 						name: 'Groceries',
 						icon: '🛒',
-						spent: 598.92,
-						budgeted: 0.0,
-						status: 'over_budget',
-						overBy: 1737.37,
+						spent: 200,
+						budgeted: 240.0,
 						shared: true,
 					},
 					{
@@ -525,9 +523,7 @@ export default {
 						name: 'Restaurants',
 						icon: '🍽️',
 						spent: 38.0,
-						budgeted: 0.0,
-						status: 'over_budget',
-						overBy: 1737.37,
+						budgeted: 40.0,
 						shared: true,
 					},
 				],
@@ -537,9 +533,8 @@ export default {
 				name: 'Healthcare',
 				icon: '⚕️',
 				spent: 301.0,
-				budgeted: 0.0,
-				status: 'over_budget',
-				overBy: 301.0,
+				budgeted: 50.0,
+				subtext: 'You are $251.00 over your budget for this month',
 				color: '#ef4444',
 			},
 		],

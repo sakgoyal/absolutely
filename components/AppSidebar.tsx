@@ -1,7 +1,7 @@
 'use client';
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from '@/components/ui/collapsible';
 import * as React from 'react';
-import { ChevronRight, Plus } from 'lucide-react';
+import { ChevronRight, Plus, Settings } from 'lucide-react';
 import { NavLink, useLocation } from 'react-router-dom';
 import { NavUser } from '@/components/NavUser';
 import { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarMenuSub, SidebarMenuSubButton, SidebarMenuSubItem } from '@/components/ui/sidebar';
@@ -10,6 +10,8 @@ import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import Data from '@/src/data';
 import { cn } from '@/lib/utils';
 import { Button } from './ui/button';
+
+type Accounts = (typeof Data.accounts)[keyof typeof Data.accounts];
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
 	let location = useLocation();
@@ -77,6 +79,9 @@ function FirstSidebar() {
 				</SidebarGroup>
 			</SidebarContent>
 			<SidebarFooter>
+				<NavLink to={'/settings'} className={({ isActive }) => cn(isActive ? 'bg-zinc-300/60 text-zinc-900' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900')}>
+					<Settings className="w-5 h-5" />
+				</NavLink>
 				<NavUser user={Data.user} />
 			</SidebarFooter>
 		</Sidebar>
@@ -113,15 +118,9 @@ function AccountList() {
 						<CategoryHeader category={category} accounts={accounts} />
 
 						<CollapsibleContent>
-							<SidebarMenuSub>
+							<SidebarMenuSub className="pr-0 mr-1">
 								{accounts.map((account) => (
-									<SidebarMenuSubItem key={account.id}>
-										<SidebarMenuSubButton asChild>
-											<a href="#">
-												<span>{account.name}</span>
-											</a>
-										</SidebarMenuSubButton>
-									</SidebarMenuSubItem>
+									<AccountItem key={account.id} account={account} />
 								))}
 							</SidebarMenuSub>
 						</CollapsibleContent>
@@ -132,11 +131,11 @@ function AccountList() {
 	);
 }
 
-function CategoryHeader({ category, accounts }: { category: string; accounts: (typeof Data.accounts)[keyof typeof Data.accounts] }) {
+function CategoryHeader({ category, accounts }: { category: string; accounts: Accounts }) {
 	return (
 		<>
 			<CollapsibleTrigger asChild>
-				<div key={category} className="flex items-center justify-between px-2 py-1.5 hover:bg-zinc-100 rounded-md cursor-pointer group">
+				<div key={category} className="flex items-center justify-between px-2 py-1.5 hover:bg-zinc-200 cursor-pointer group group-data-[state=open]/collapsible:bg-zinc-200/70 rounded-md">
 					<div className="flex items-center gap-2 text-sm text-zinc-700 font-medium">
 						<ChevronRight className="transition-transform duration-0 group-data-[state=open]/collapsible:rotate-90" />
 						{category}
@@ -148,5 +147,18 @@ function CategoryHeader({ category, accounts }: { category: string; accounts: (t
 				</div>
 			</CollapsibleTrigger>
 		</>
+	);
+}
+
+function AccountItem({ account }: { account: Accounts[number] }) {
+	return (
+		<SidebarMenuSubItem key={account.id}>
+			<SidebarMenuSubButton asChild>
+				<div className="justify-between py-1.5 hover:bg-zinc-100">
+					<span>{account.name}</span>
+					<div className="text-sm text-zinc-900">${account.balance.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+				</div>
+			</SidebarMenuSubButton>
+		</SidebarMenuSubItem>
 	);
 }

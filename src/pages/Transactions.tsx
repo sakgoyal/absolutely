@@ -48,7 +48,7 @@ export function Transactions() {
 
 			<div className="bg-white rounded-xl border border-zinc-200/60 shadow-sm overflow-hidden">
 				<div className="p-4 border-b border-zinc-100 flex items-center justify-between">
-					<Tabs defaultValue="transactions" className="w-[240px]">
+					<Tabs defaultValue="transactions" className="w-60">
 						<TabsList className="h-9 w-full grid grid-cols-2 bg-zinc-100">
 							<TabsTrigger value="transactions" className="text-xs data-[state=active]:bg-white data-[state=active]:shadow-sm">
 								Transactions

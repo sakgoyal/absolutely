@@ -4,7 +4,6 @@ import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ChevronLeft, ChevronRight, Edit2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
-import { cn } from '@/lib/utils';
 import data from '@/src/data' with { type: 'json' };
 
 const { budgetData, categories } = data.budgets;
@@ -118,7 +117,7 @@ export function Budgets() {
 									<div className="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-sm">{category.icon}</div>
 									<span className="font-medium text-zinc-900">{category.name}</span>
 								</div>
-								{category.status === 'on_track' ? (
+								{category.spent <= category.budgeted ? (
 									<Badge variant="outline" className="bg-emerald-50 text-emerald-600 border-emerald-200 gap-1 font-normal">
 										<CheckCircle2 className="w-3 h-3" />
 										On Track
@@ -135,7 +134,7 @@ export function Budgets() {
 								<div
 									className="h-full"
 									style={{
-										width: category.status === 'over_budget' ? '100%' : `${(category.spent / category.budgeted) * 100}%`,
+										width: category.spent > category.budgeted ? '100%' : `${(category.spent / category.budgeted) * 100}%`,
 										backgroundColor: category.color,
 									}}
 								></div>
@@ -151,19 +150,19 @@ export function Budgets() {
 									{category.subtext && <div className="text-xs text-zinc-400 mt-1">{category.subtext}</div>}
 								</div>
 								<div className="text-right">
-									{category.status === 'on_track' ? (
+									{category.spent <= category.budgeted ? (
 										<div className="text-zinc-500">
-											Remaining: <span className="font-medium text-emerald-600">${category.remaining?.toFixed(2)}</span>
+											Remaining: <span className="font-medium text-emerald-600">${(category.budgeted - category.spent).toFixed(2)}</span>
 										</div>
 									) : (
 										<div className="text-zinc-500">
-											Over by: <span className="font-medium text-red-500">${category.overBy?.toFixed(2)}</span>
+											Over by: <span className="font-medium text-red-500">${(category.spent - category.budgeted).toFixed(2)}</span>
 										</div>
 									)}
 								</div>
 							</div>
 
-							{category.subcategories && (
+							{'subcategories' in category && category.subcategories && (
 								<div className="mt-6 space-y-6 pl-4 border-l-2 border-zinc-100">
 									{category.subcategories.map((sub) => (
 										<div key={sub.id} className="relative">
@@ -191,7 +190,7 @@ export function Budgets() {
 													{sub.shared && <span className="ml-2 bg-zinc-100 px-1.5 py-0.5 rounded text-[10px]">shared</span>}
 												</div>
 												<div className="text-zinc-500">
-													Over by: <span className="font-medium text-red-500">${sub.overBy?.toFixed(2)}</span>
+													Over by: <span className="font-medium text-red-500">${(sub.spent - sub.budgeted).toFixed(2)}</span>
 												</div>
 											</div>
 										</div>
