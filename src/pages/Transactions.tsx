@@ -1,9 +1,11 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
-import { Input } from '@/components/ui/input';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Search, Filter, Download, Plus, ArrowRightLeft } from 'lucide-react';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Input } from '@/components/ui/input';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { currency } from '@/lib/utils';
 import data from '@/src/data' with { type: 'json' };
 
 const transactions = data.transactions;
@@ -86,14 +88,14 @@ export function Transactions() {
 									<span className="w-1 h-1 rounded-full bg-zinc-300"></span>
 									<span>{group.count}</span>
 								</div>
-								<div className="text-zinc-900 font-semibold">${Math.abs(group.total).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+								<div className="text-zinc-900 font-semibold">{currency(group.total)}</div>
 							</div>
 
 							<div className="divide-y divide-zinc-50">
 								{group.items.map((item) => (
 									<div key={item.id} className="px-6 py-3 flex items-center justify-between hover:bg-zinc-50/50 transition-colors group cursor-pointer">
 										<div className="w-[40%] flex items-center gap-4">
-											<div className="w-4 h-4 rounded border border-zinc-200 flex-shrink-0 group-hover:border-zinc-300 transition-colors"></div>
+											<div className="w-4 h-4 rounded border border-zinc-200 shrink-0 group-hover:border-zinc-300 transition-colors"></div>
 											<div className="w-10 h-10 rounded-full bg-zinc-100 flex items-center justify-center text-sm font-medium text-zinc-500 flex-shrink-0">{item.icon}</div>
 											<div>
 												<div className="text-sm font-medium text-zinc-900 flex items-center gap-2">
@@ -110,7 +112,7 @@ export function Transactions() {
 											</Badge>
 										</div>
 
-										<div className="w-[20%] text-right text-sm font-medium text-zinc-900">-${Math.abs(item.amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+										<div className="w-[20%] text-right text-sm font-medium text-zinc-900">{currency(item.amount)}</div>
 									</div>
 								))}
 							</div>

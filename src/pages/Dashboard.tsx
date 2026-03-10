@@ -1,10 +1,11 @@
+import { Fragment, useState } from 'react';
+import { YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Area, AreaChart } from 'recharts';
+
+import { CashflowSankey } from '@/components/CashflowSankey';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { YAxis, Tooltip, ResponsiveContainer, PieChart, Pie, Cell, Area, AreaChart } from 'recharts';
-import { CashflowSankey } from '@/components/CashflowSankey';
-import data from '@/src/data';
-import { Fragment, useState } from 'react';
 import { currency } from '@/lib/utils';
+import data from '@/src/data';
 
 const { netWorthData, outflowData } = data.dashboard;
 
@@ -246,7 +247,8 @@ function NetWorthChart() {
 				<div>
 					<div className="text-3xl font-semibold">{currency(hoveredWorth)}</div>
 					<div className={`text-sm ${isPositive ? 'text-emerald-600' : 'text-red-500'} font-medium mt-1`}>
-						{isPositive ? '+' : ''}{currency(diff)} ({isPositive ? '↑' : '↓'} {Math.abs(percentDiff).toFixed(1)}%) <span className="text-zinc-500 font-normal"> YTD</span>
+						{isPositive ? '+' : ''}
+						{currency(diff)} ({isPositive ? '↑' : '↓'} {Math.abs(percentDiff).toFixed(1)}%) <span className="text-zinc-500 font-normal"> YTD</span>
 					</div>
 				</div>
 				<div className="h-50 w-full">
@@ -261,8 +263,7 @@ function NetWorthChart() {
 							onMouseLeave={() => {
 								setHoveredWorth(netWorthData.slice(-1)[0].value);
 							}}
-							data={netWorthData}
-						>
+							data={netWorthData}>
 							<YAxis domain={['dataMin', 'dataMax']} hide />
 							<Tooltip content={<></>} cursor={{ strokeWidth: 2 }} />
 							<defs>

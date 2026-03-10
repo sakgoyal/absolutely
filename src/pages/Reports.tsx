@@ -1,7 +1,9 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Printer, Download, ExternalLink, TrendingUp, TrendingDown, ChevronRight, ChevronDown } from 'lucide-react';
+
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { currency } from '@/lib/utils';
 import data from '@/src/data' with { type: 'json' };
 
 const { incomeData, expenseData } = data.reports;
@@ -139,7 +141,7 @@ export function Reports() {
 											<span className="text-sm font-medium text-zinc-700">{item.category}</span>
 											<span className="text-xs text-zinc-400">({item.entries} entries)</span>
 										</div>
-										<div className="w-[25%] text-right text-sm font-medium text-emerald-500">${item.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+										<div className="w-[25%] text-right text-sm font-medium text-emerald-500">{currency(item.amount)}</div>
 										<div className="w-[25%] text-right text-sm text-zinc-500">{item.percent}%</div>
 									</div>
 								))}
@@ -166,7 +168,7 @@ export function Reports() {
 											<span className="text-sm font-medium text-zinc-700">{item.category}</span>
 											<span className="text-xs text-zinc-400">({item.entries} entries)</span>
 										</div>
-										<div className="w-[25%] text-right text-sm font-medium text-red-500">${item.amount.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</div>
+										<div className="w-[25%] text-right text-sm font-medium text-red-500">{currency(item.amount)}</div>
 										<div className="w-[25%] text-right text-sm text-zinc-500">{item.percent}%</div>
 									</div>
 								))}

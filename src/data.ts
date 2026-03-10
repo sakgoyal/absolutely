@@ -51,6 +51,16 @@ export default {
 				change: 0.5,
 			},
 		],
+		CreditCard: [
+			{
+				id: '8',
+				name: 'Chase Sapphire',
+				category: 'Credit Card',
+				type: 'debt',
+				balance: 2232.0,
+				change: -4.8,
+			},
+		],
 		Investment: [
 			{
 				id: '3',
@@ -59,16 +69,6 @@ export default {
 				type: 'asset',
 				balance: 374571.72,
 				change: 0.1,
-			},
-		],
-		Crypto: [
-			{
-				id: '4',
-				name: 'Coinbase',
-				category: 'Crypto',
-				type: 'asset',
-				balance: 3700.0,
-				change: 0.0,
 			},
 		],
 		Property: [
@@ -91,6 +91,16 @@ export default {
 				change: -1.5,
 			},
 		],
+		Crypto: [
+			{
+				id: '4',
+				name: 'Coinbase',
+				category: 'Crypto',
+				type: 'asset',
+				balance: 3700.0,
+				change: 0.0,
+			},
+		],
 		OtherAsset: [
 			{
 				id: '7',
@@ -101,16 +111,7 @@ export default {
 				change: -0.1,
 			},
 		],
-		CreditCard: [
-			{
-				id: '8',
-				name: 'Chase Sapphire',
-				category: 'Credit Card',
-				type: 'debt',
-				balance: 2232.0,
-				change: -4.8,
-			},
-		],
+
 		Loan: [
 			{
 				id: '9',

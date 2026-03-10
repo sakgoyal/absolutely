@@ -1,9 +1,10 @@
-import { Card, CardContent } from '@/components/ui/card';
-import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
-import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { ChevronLeft, ChevronRight, Edit2, AlertCircle, CheckCircle2 } from 'lucide-react';
 import { PieChart, Pie, Cell, ResponsiveContainer } from 'recharts';
+
+import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent } from '@/components/ui/card';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import data from '@/src/data' with { type: 'json' };
 
 const { budgetData, categories } = data.budgets;
@@ -136,8 +137,7 @@ export function Budgets() {
 									style={{
 										width: category.spent > category.budgeted ? '100%' : `${(category.spent / category.budgeted) * 100}%`,
 										backgroundColor: category.color,
-									}}
-								></div>
+									}}></div>
 							</div>
 
 							<div className="flex items-start justify-between text-sm">

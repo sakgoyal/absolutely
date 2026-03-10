@@ -1,0 +1,22 @@
+categories:
+income categories: (investment, freelance, salary, etc)
+expense category: (entertainment, food & dining (groceries, resturant, coffee, takeout), healthcare, housing (rent/mortgage, utilities), insurance, investment contributions, personal, shopping, transportation, travel, etc
+
+
+tags:
+
+rules:
+(if transaction category = x, then y, for (time range))
+
+
+detect recurring payments: (list all recurring transactions using data from csv imports, plaid, other syncing. use patters/heuristics to find recurring)
+
+export encrypted db (require strong password / MFA?)
+
+settings:
+currency
+timezone
+country
+theme
+bank syncing: (connect plaid / simpleFin / etc)
+accounts: (list all accounts by category. allow changing name, annual fees, name, website, notes)
